@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tentang — BLUESHOPP</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+<body>
+  <header class="navbar">
+    <div class="left">
+      <h1 class="logo">BLUESHOPP</h1>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="tentang.html" class="nav-link active">Tentang</a>
+      <a href="alamat.html" class="nav-link">Alamat</a>
+      <a href="kontak.html" class="nav-link">Kontak</a>
+    </nav>
+
+    <div class="nav-icons">
+      <button id="wishlistToggle" aria-label="Wishlist"><i class="fa fa-heart"></i><span id="wish-count">0</span></button>
+      <button id="cartToggle" aria-label="Keranjang"><i class="fa fa-shopping-cart"></i><span id="cart-count">0</span></button>
+      <button id="themeToggle" aria-label="Tema"><i class="fa fa-moon"></i></button>
+      <button id="loginBtn" class="login-btn">Masuk</button>
+    </div>
+  </header>
+
+  <main class="page-section">
+    <h2>Tentang BLUESHOPP</h2>
+    <p>BLUESHOPP hadir untuk memberikan pengalaman belanja online modern dan nyaman. Kami menyediakan berbagai produk berkualitas dengan harga terbaik.</p>
+    <p>Visi kami adalah mempermudah pelanggan dalam menemukan produk favorit mereka dengan cepat, aman, dan praktis.</p>
+    <p>Misi kami:</p>
+    <ul>
+      <li>Menyediakan katalog produk lengkap dan update</li>
+      <li>Mengutamakan kualitas dan pelayanan pelanggan</li>
+      <li>Memberikan pengalaman belanja yang mudah dan cepat</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> BLUESHOPP. Semua hak dilindungi.</p>
+  </footer>
+
+  <!-- Include panel keranjang, wishlist, modal, toast -->
+  <!-- SALIN SEMUA DARI index.html -->
+  <script src="script.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

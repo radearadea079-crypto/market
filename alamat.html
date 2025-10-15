@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alamat — BLUESHOPP</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+<body>
+  <header class="navbar">
+    <div class="left">
+      <h1 class="logo">BLUESHOPP</h1>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="tentang.html" class="nav-link">Tentang</a>
+      <a href="alamat.html" class="nav-link active">Alamat</a>
+      <a href="kontak.html" class="nav-link">Kontak</a>
+    </nav>
+
+    <div class="nav-icons">
+      <button id="wishlistToggle" aria-label="Wishlist"><i class="fa fa-heart"></i><span id="wish-count">0</span></button>
+      <button id="cartToggle" aria-label="Keranjang"><i class="fa fa-shopping-cart"></i><span id="cart-count">0</span></button>
+      <button id="themeToggle" aria-label="Tema"><i class="fa fa-moon"></i></button>
+      <button id="loginBtn" class="login-btn">Masuk</button>
+    </div>
+  </header>
+
+  <main class="page-section">
+    <h2>Alamat Kami</h2>
+    <p>Jl. Imam Bonjol No.138, Brakungan, Brotonegaran, Kec. Ponorogo, Kabupaten Ponorogo, Jawa Timur 63414</p>
+    <div style="margin-top:1rem;">
+      <iframe 
+        src="https://www.google.com/maps?q=Jl.+Imam+Bonjol+No.138,+Ponorogo&output=embed" 
+        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> BLUESHOPP. Semua hak dilindungi.</p>
+  </footer>
+
+  <!-- Include panel keranjang, wishlist, modal, toast -->
+  <!-- SALIN SEMUA DARI index.html -->
+  <script src="script.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

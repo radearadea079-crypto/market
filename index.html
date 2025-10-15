@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BLUESHOPP — Belanja Modern</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+<body>
+  <header class="navbar">
+    <div class="left">
+      <h1 class="logo">BLUESHOPP</h1>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link active">Beranda</a>
+      <a href="tentang.html" class="nav-link">Tentang</a>
+      <a href="alamat.html" class="nav-link">Alamat</a>
+      <a href="kontak.html" class="nav-link">Kontak</a>
+    </nav>
+
+    <div class="nav-icons">
+      <button id="wishlistToggle" aria-label="Wishlist" title="Wishlist">
+        <i class="fa fa-heart"></i>
+        <span id="wish-count">0</span>
+      </button>
+
+      <button id="cartToggle" aria-label="Keranjang" title="Keranjang">
+        <i class="fa fa-shopping-cart"></i>
+        <span id="cart-count">0</span>
+      </button>
+
+      <button id="themeToggle" aria-label="Tema" title="Toggle tema">
+        <i class="fa fa-moon"></i>
+      </button>
+
+      <button id="loginBtn" class="login-btn" title="Masuk / Mock">Masuk</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Sidebar Filter Produk Modern -->
+    <aside class="sidebar">
+      <h3>Filter Produk</h3>
+      <input id="searchInput" type="text" placeholder="Cari produk..." />
+
+      <div class="button-row">
+        <button id="clearSearch" title="Bersihkan">Bersihkan</button>
+        <button id="resetFilters" title="Reset">Reset</button>
+      </div>
+
+      <label for="categorySelect">Kategori</label>
+      <select id="categorySelect">
+        <option value="all">Semua</option>
+        <option value="elektronik">Elektronik</option>
+        <option value="fashion">Fashion</option>
+        <option value="peralatan">Peralatan</option>
+      </select>
+
+      <label for="priceMin">Harga Min (Rp)</label>
+      <input id="priceMin" type="number" min="0" value="0" />
+
+      <label for="priceMax">Harga Max (Rp)</label>
+      <input id="priceMax" type="number" min="0" value="1000000" />
+
+      <label for="ratingSelect">Rating minimal</label>
+      <select id="ratingSelect">
+        <option value="0">Semua</option>
+        <option value="3">≥ 3.0</option>
+        <option value="4">≥ 4.0</option>
+      </select>
+
+      <label for="sortSelect">Urutkan</label>
+      <select id="sortSelect">
+        <option value="relevance">Relevansi</option>
+        <option value="price-asc">Harga: Murah → Mahal</option>
+        <option value="price-desc">Harga: Mahal → Murah</option>
+        <option value="rating-desc">Rating: Tinggi → Rendah</option>
+      </select>
+
+      <div style="margin-top:.6rem">
+        <button id="applyFilters">Terapkan</button>
+      </div>
+    </aside>
+
+    <section class="product-section">
+      <h2>Produk Unggulan</h2>
+      <div id="featured-products" class="featured-grid" aria-live="polite"></div>
+
+      <h2>Semua Produk</h2>
+      <p id="resultsInfo" class="muted">Memuat produk...</p>
+      <div id="loader" class="loader">Memuat...</div>
+      <p id="error-message" class="hidden muted">Gagal memuat produk.</p>
+
+      <div id="product-grid" class="product-grid" role="list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> BLUESHOPP. Semua hak dilindungi.</p>
+  </footer>
+
+  <!-- CART PANEL (modern) -->
+  <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Keranjang</h3>
+      <div>
+        <button id="closeCart" title="Tutup"><i class="fa fa-times"></i></button>
+      </div>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+    <p id="cartEmpty" class="muted">Keranjang kosong.</p>
+
+    <div class="cart-total">
+      <div class="summary">
+        <div>Subtotal</div>
+        <strong id="cartTotal">Rp 0</strong>
+      </div>
+      <button id="checkoutBtn">Lanjut ke Pembayaran</button>
+      <button id="whatsappBtn" class="whatsapp-btn">Pesan via WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- WISHLIST PANEL -->
+  <aside id="wishlistPanel" class="cart-panel" aria-hidden="true" style="width:360px;right:-420px;">
+    <div class="cart-header">
+      <h3>Wishlist</h3>
+      <div>
+        <button id="closeWishlist" title="Tutup"><i class="fa fa-times"></i></button>
+      </div>
+    </div>
+
+    <div id="wishlistItems" class="cart-items"></div>
+    <p id="wishlistEmpty" class="muted">Belum ada produk di wishlist.</p>
+
+    <div class="cart-total" style="background:linear-gradient(135deg,#6b7280,#374151)">
+      <div class="summary">
+        <div>Total item</div>
+        <strong id="wishTotal">0</strong>
+      </div>
+    </div>
+  </aside>
+
+  <!-- PRODUCT MODAL -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn" aria-label="Tutup">&times;</button>
+      <img id="modal-image" src="" alt="" style="max-width:160px;margin:0 auto 1rem;display:block">
+      <h3 id="modal-product-name"></h3>
+      <p id="modal-category" class="muted"></p>
+      <p id="modal-rating" class="muted"></p>
+      <p id="modal-description"></p>
+      <h4 id="modal-price"></h4>
+      <div style="display:flex;gap:.5rem;justify-content:center;margin-top:1rem">
+        <button id="modal-add-cart" class="small-btn">Tambah ke Keranjang</button>
+        <button id="modal-wish" class="small-btn">Wishlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL (mock) -->
+  <div id="loginModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeLoginModal" class="close-btn">&times;</button>
+      <h3>Masuk (Mock)</h3>
+      <input id="loginName" placeholder="Nama atau Email" style="width:100%;padding:.5rem;border-radius:6px;border:1px solid #d1d5db;margin-top:.6rem">
+      <div style="margin-top:.6rem">
+        <button id="loginSubmit">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
